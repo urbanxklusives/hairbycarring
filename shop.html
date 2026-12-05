@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="assets/logo-ig.jpg" />
+    <link rel="canonical" href="https://hairbycarring.ca/shop.html" />
+    <meta name="theme-color" content="#100d07" />
+    <title>Shop — HAIR BY CARRING</title>
+    <meta name="description" content="Shop hair care by category at HAIR BY CARRING, Brampton: gels, oils, wash day, braid care, lace care, satin bonnets and durags." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HAIR BY CARRING" />
+    <meta property="og:title" content="Shop — HAIR BY CARRING" />
+    <meta property="og:description" content="Shop hair care by category at HAIR BY CARRING, Brampton: gels, oils, wash day, braid care, lace care, satin bonnets and durags." />
+    <meta property="og:url" content="https://hairbycarring.ca/shop.html" />
+    <meta property="og:image" content="https://hairbycarring.ca/assets/logo-ig.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&amp;family=Jost:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <header class="site">
+      <div class="header-in">
+        <a class="brand" href="index.html" aria-label="HAIR BY CARRING — home">
+          <img class="brand-mark logo-badge" src="assets/logo-ig.jpg" width="48" height="48" alt="" aria-hidden="true" />
+          <span>
+            <span class="brand-name">HAIR BY <span class="gold">CARRING</span></span><br />
+            <span class="brand-sub">Brampton · GTA</span>
+          </span>
+        </a>
+        <nav class="main" aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="shop.html" aria-current="page">Shop</a>
+          <a href="book.html">Book</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <button class="cart-btn" id="cartOpen" type="button" aria-haspopup="dialog">
+          Cart <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+    <main id="top">
+
+      <section class="wrap page-head">
+        <h2 class="sec">Shop</h2>
+        <p class="sec-sub">Choose a category first — big, clear and easy to read. Then add what you need to your cart and send the order by email or WhatsApp.</p>
+      </section>
+      <!-- CATEGORIES -->
+      <section class="wrap" aria-labelledby="catH">
+        <h2 class="sec" id="catH">Shop by category</h2>
+        <p class="sec-sub">Tap a category to see only those products.</p>
+        <div class="cat-grid" id="catGrid"></div>
+      </section>
+
+      <!-- SHOP -->
+      <section class="wrap" id="shop" aria-labelledby="shopH">
+        <h2 class="sec" id="shopH">The shop</h2>
+        <p class="sec-sub">Prices are in <strong>CAD</strong>. Add items to your cart, then send the order by email or WhatsApp — Carrin confirms availability and your final total before payment. No payment is taken on this site.</p>
+        <div class="shop-tools">
+          <div class="search-row">
+            <label class="sr-only" for="searchInput">Search products</label>
+            <input type="search" id="searchInput" placeholder="Search gels, oils, brands…" autocomplete="off" />
+            <label class="sr-only" for="brandSelect">Filter by brand</label>
+            <select id="brandSelect"><option value="">All brands</option></select>
+          </div>
+          <div class="chips" id="chipRow" role="group" aria-label="Filter by category"></div>
+        </div>
+        <p class="result-line" id="resultLine" aria-live="polite"></p>
+        <div class="grid" id="productGrid"></div>
+        <div class="empty" id="emptyState" hidden>No products match that search yet. Try a brand name like “Mielle” or clear the filters.</div>
+        <div class="load-more-row">
+          <button class="btn btn-dark" id="loadMore" type="button">Load more products</button>
+        </div>
+      </section>
+
+
+
+      <!-- AD SPACE RESERVED (shop, after products) — placeholder only, no ad code.
+           Insert a real unit only after hairbycarring.ca is added in
+           AdSense and the site is approved in review. -->
+      <div class="ad-reserved" aria-label="Reserved advertising space">
+        <div class="ad-box">
+          <span class="ad-label">Advertisement space reserved</span>
+          <span class="ad-note">This space is held for a future sponsor or ad.</span>
+        </div>
+      </div>
+      <!-- FULFILMENT -->
+      <section class="wrap" id="visit" aria-labelledby="visitH">
+        <h2 class="sec" id="visitH">Pickup &amp; shipping</h2>
+        <p class="sec-sub">Local first — because Carrin’s customers are neighbours — with shipping for everyone further away.</p>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Local pickup — Brampton</h3>
+            <p>Order ahead and pick up in Brampton. The exact pickup spot is shared with you once your order is confirmed — we never publish a private home address.</p>
+            <p><strong>Pickup fee:</strong> free</p>
+          </div>
+          <div class="panel">
+            <h3>Shipping — Canada &amp; worldwide</h3>
+            <p><strong>Standard shipping (Canada):</strong> flat $9.99 CAD, anywhere in the country.</p>
+            <p><strong>Worldwide shipping:</strong> available — your exact rate is confirmed by email before you pay, so there are no surprises.</p>
+            <p>Choose pickup or shipping in your cart and the total updates as you go.</p>
+          </div>
+        </div>
+      </section>
+
+
+    </main>
+    <footer>
+      <div class="wrap">
+        <p class="f-brand"><img class="f-logo" src="assets/logo-ig.jpg" width="44" height="44" alt="" aria-hidden="true" />HAIR BY <span class="gold">CARRING</span></p>
+        <p>Your crown. Your care. Your Carring.<br />Brampton, Ontario — serving the Greater Toronto Area.</p>
+        <p>
+          <a href="https://wa.me/16478921071?text=Hello%20Carrin!%20I%20have%20an%20enquiry%20about%20HAIR%20BY%20CARRING." target="_blank" rel="noopener">WhatsApp (647) 892-1071</a> ·
+          <a href="https://www.instagram.com/hairbycarring" target="_blank" rel="noopener">Instagram @hairbycarring</a> ·
+          <a href="https://durag.store" target="_blank" rel="noopener">durag.store</a> ·
+          <a href="https://uxk.ca" target="_blank" rel="noopener">uxk.ca</a>
+        </p>
+        <p class="fine">Orders and booking requests are confirmed by Carrin by email or WhatsApp — no payment is taken on this site. Prices in CAD. Website project led by Travis Anthony Small.</p>
+      </div>
+    </footer>
+
+    <nav class="tabbar" aria-label="Quick links">
+      <a href="index.html">Home</a>
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="book.html">Book</a>
+      <a href="contact.html">Contact</a>
+      <button type="button" id="cartOpenMobile">Cart&nbsp;·&nbsp;<span id="cartCountMobile">0</span></button>
+    </nav>
+    <!-- Product dialog -->
+    <dialog id="productDialog" aria-labelledby="pdName">
+      <div class="dlg-in">
+        <button class="dlg-close" type="button" data-close aria-label="Close product details">✕</button>
+        <p class="dlg-brand" id="pdBrand"></p>
+        <h3 id="pdName"></h3>
+        <p class="dlg-meta" id="pdSize"></p>
+        <div class="dlg-photo" id="pdPhoto">
+          <img id="pdImg" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:12px" />
+          <span class="initials" id="pdInitials"></span>
+          <span id="pdPendingLabel" style="font-size:0.85rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:600">Photo pending</span>
+          <span id="pdPendingNote" style="font-size:0.95rem">Approved product photo coming with the full import</span>
+        </div>
+        <p id="pdDesc"></p>
+        <p class="dlg-price"><span id="pdPrice"></span> <span style="font-size:0.85rem;color:var(--muted);font-weight:500">CAD</span></p>
+        <div class="note-box">
+          <strong>Availability:</strong> confirmed by Carrin when you order.<br />
+          <strong>Getting it:</strong> local pickup in Brampton (free), standard shipping anywhere in Canada ($9.99), or worldwide shipping (rate confirmed by email). You choose in the cart.
+        </div>
+        <button class="btn btn-gold btn-block" type="button" id="pdAdd">Add to cart</button>
+      </div>
+    </dialog>
+
+    <!-- Cart dialog -->
+    <dialog id="cartDialog" aria-labelledby="cartH">
+      <div class="dlg-in">
+        <button class="dlg-close" type="button" data-close aria-label="Close cart">✕</button>
+        <h3 id="cartH">Your cart</h3>
+        <p class="dlg-meta">No payment is taken online. Send your order by email or WhatsApp and Carrin confirms it by reply.</p>
+        <div id="cartLines"></div>
+        <p class="empty" id="cartEmpty">Your cart is empty. Add something beautiful from the shop.</p>
+        <div id="cartMain" hidden>
+          <fieldset class="fulfil">
+            <legend>How would you like to get it?</legend>
+            <label>
+              <input type="radio" name="fulfil" value="pickup" checked />
+              <span><strong>Local pickup — Brampton</strong> — free
+                <span class="f-desc">Pickup spot shared once your order is confirmed. No charge.</span></span>
+            </label>
+            <label>
+              <input type="radio" name="fulfil" value="domestic" />
+              <span><strong>Standard shipping — Canada</strong> — $9.99
+                <span class="f-desc">Flat rate anywhere in Canada.</span></span>
+            </label>
+            <label>
+              <input type="radio" name="fulfil" value="worldwide" />
+              <span><strong>Worldwide shipping</strong>
+                <span class="f-desc">We ship worldwide — your exact rate is confirmed by email before you pay.</span></span>
+            </label>
+          </fieldset>
+          <div class="totals" aria-live="polite">
+            <div class="t-row"><span>Subtotal</span><span id="tSubtotal">$0.00</span></div>
+            <div class="t-row"><span id="tShipLabel">Pickup</span><span id="tShipping">$0.00</span></div>
+            <div class="t-row"><span>Estimated tax (13% HST)</span><span id="tTax">$0.00</span></div>
+            <div class="t-row grand"><span>Total (CAD)</span><span id="tTotal">$0.00</span></div>
+            <p class="t-note" id="tNote">Estimated tax shown. Carrin confirms availability, shipping and the final total before payment.</p>
+          </div>
+          <button class="btn btn-gold btn-block" type="button" id="emailOrderBtn">Email this order</button>
+          <button class="btn btn-wa btn-block" type="button" id="waOrderBtn" style="margin-top:10px">Send order by WhatsApp</button>
+          <div class="note-box">
+            No online payment yet — tapping “Email this order” opens your email app with the order filled in, addressed to <strong>carringcarring@hotmail.com</strong>. You’ll get a reply confirming your items, shipping and how to pay. You can also message Carrin on Instagram at <a href="https://www.instagram.com/hairbycarring" target="_blank" rel="noopener">@hairbycarring</a>.
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <a class="book-fab" href="book.html">Book privately</a>
+    <a class="wa-fab" href="https://wa.me/16478921071?text=Hello%20Carrin!%20I%20have%20an%20enquiry%20about%20HAIR%20BY%20CARRING." target="_blank" rel="noopener" aria-label="Chat with Carrin on WhatsApp — (647) 892-1071">WhatsApp</a>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="assets/site.js" defer></script>
+  </body>
+</html>
