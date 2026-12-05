@@ -5,7 +5,7 @@
    A future full supplier import replaces this array with the
    imported records: same fields, plus image + sku per product.
    photo: null  -> renders the "Photo pending" placeholder.
-   price: asking price in CAD; Carrin confirms availability and final total before payment.
+   price: asking price in CAD; Carring confirms availability and final total before payment.
    ============================================================ */
 const CATEGORIES = [
   { id: "gels",    name: "Styling Gels",        blurb: "Hold, edges & sleek finishes" },
@@ -14,14 +14,14 @@ const CATEGORIES = [
   { id: "braid",   name: "Braid Care",          blurb: "Keep protective styles fresh" },
   { id: "lace",    name: "Lace & Wig Care",     blurb: "Bonds, melts & maintenance" },
   { id: "satin",   name: "Satin Bonnets & Durags", blurb: "Overnight protection · durag.store" },
-  { id: "bundles", name: "Bundles",             blurb: "Carrin’s proposed care sets" }
+  { id: "bundles", name: "Bundles",             blurb: "Carring’s proposed care sets" }
 ];
 
 const PRODUCTS = [
   { id: "p01", brand: "AMPRO", name: "Shine ’n Jam Conditioning Gel — Extra Hold", size: "8 oz / 227 g", category: "gels", price: 19.98, photo: "assets/prod-shinenjam.jpg",
     desc: "The braider’s favourite. Alcohol-free conditioning gel with honey extract for smooth edges, sleek parts and braid grip without flaking." },
   { id: "p02", brand: "AMPRO", name: "Shine ’n Jam Silk Edges", size: "2.25 oz / 64 g", category: "gels", price: 14.98, photo: "assets/prod-silkedges.jpg",
-    desc: "Silk-protein edge control for a polished hairline that lasts — a staple in Carrin’s styling kit for sleek finishes." },
+    desc: "Silk-protein edge control for a polished hairline that lasts — a staple in Carring’s styling kit for sleek finishes." },
   { id: "p03", brand: "ECO Style", name: "Olive Oil Styling Gel", size: "16 oz / 473 ml", category: "gels", price: 17.98, photo: "assets/prod-eco.jpg",
     desc: "Maximum-hold, alcohol-free gel with 100% pure olive oil. Shine and control for wash-and-gos, slick backs and twists." },
   { id: "p04", brand: "ECO Style", name: "Black Castor & Flaxseed Oil Styling Gel", size: "16 oz / 473 ml", category: "gels", price: 18.98, photo: "assets/prod-eco-castor.jpg",
@@ -33,7 +33,7 @@ const PRODUCTS = [
   { id: "p07", brand: "Mielle", name: "Rosemary Mint Strengthening Shampoo", size: "12 fl oz / 355 ml", category: "wash", price: 29.98, photo: "assets/prod-mielle-shampoo.jpg",
     desc: "Gentle cleansing shampoo from the Rosemary Mint line, made to refresh the scalp and strengthen weak, brittle hair." },
   { id: "p08", brand: "Sunny Isle", name: "Jamaican Black Castor Oil — Original", size: "4 fl oz / 118 ml", category: "oils", price: 25.98, photo: "assets/prod-sunnyisle.jpg",
-    desc: "The classic JBCO for edges, scalp massages and sealing in moisture. A little goes a long way — Carrin’s wash-day staple." },
+    desc: "The classic JBCO for edges, scalp massages and sealing in moisture. A little goes a long way — Carring’s wash-day staple." },
   { id: "p09", brand: "Sunny Isle", name: "JBCO Intensive Repair Masque", size: "16 oz / 454 g", category: "wash", price: 31.98, photo: "assets/prod-sunnyisle-masque.jpg",
     desc: "Deep-conditioning repair masque with Jamaican black castor oil for dry, damaged or transitioning hair." },
   { id: "p10", brand: "EBIN", name: "Wonder Lace Bond Adhesive Spray — Supreme", size: "6.08 oz / 180 ml", category: "lace", price: 33.98, photo: "assets/prod-ebin-spray.jpg",
@@ -57,7 +57,7 @@ const PRODUCTS = [
   { id: "p19", brand: "Aunt Jackie’s", name: "Don’t Shrink Flaxseed Elongating Curling Gel", size: "15 oz / 426 g", category: "gels", price: 25.98, photo: "assets/prod-aj-dontshrink.jpg",
     desc: "Flaxseed gel that stretches curls and fights shrinkage while keeping definition soft and touchable." },
   { id: "p20", brand: "Aunt Jackie’s", name: "Quench Moisture Intensive Leave-In Conditioner", size: "12 fl oz / 355 ml", category: "wash", price: 23.98, photo: "assets/prod-aj-quench.jpg",
-    desc: "Shea butter and olive oil leave-in that detangles and drenches dry hair — the first step of Carrin’s moisture routine." },
+    desc: "Shea butter and olive oil leave-in that detangles and drenches dry hair — the first step of Carring’s moisture routine." },
   { id: "p21", brand: "Lottabody", name: "Wrap Me Foaming Mousse — Coconut & Shea Oils", size: "7 oz / 207 ml", category: "gels", price: 19.98, photo: "assets/prod-lotta-wrapme.jpg",
     desc: "The mousse behind flawless wraps, moulds and roller sets — coconut and shea oils for hold with softness." },
   { id: "p22", brand: "Lottabody", name: "Milk & Honey Refine Me Curl Defining Mousse", size: "8 oz / 236 ml", category: "gels", price: 21.98, photo: "assets/prod-lotta-milkhoney.jpg",
@@ -73,7 +73,7 @@ const PRODUCTS = [
   { id: "p27", brand: "durag.store", name: "Satin Bonnet — Jumbo, Champagne", size: "Jumbo · fits braids & locs", category: "satin", price: 33.98, photo: "assets/prod-bonnet-champagne.jpg",
     desc: "Extra-roomy jumbo bonnet made for long braids, twists and locs — satin protection without squashing the style. From durag.store." },
   { id: "p28", brand: "HAIR BY CARRING", name: "Braid Care Bundle (Proposed)", size: "3-piece set", category: "bundles", price: 69.98, photo: null,
-    desc: "Carrin’s proposed braid-day set: Shine ’n Jam for the install, ORS Olive Oil Sheen to keep it fresh, and a jumbo satin bonnet to protect it at night. Final contents confirmed at launch." },
+    desc: "Carring’s proposed braid-day set: Shine ’n Jam for the install, ORS Olive Oil Sheen to keep it fresh, and a jumbo satin bonnet to protect it at night. Final contents confirmed at launch." },
   { id: "p29", brand: "HAIR BY CARRING", name: "Satin Protection Bundle (Proposed)", size: "3-piece set", category: "bundles", price: 79.98, photo: null,
     desc: "Proposed overnight-protection set from durag.store: double-layer bonnet, silky durag and jumbo bonnet — one for every style in rotation. Final contents confirmed at launch." },
   { id: "p30", brand: "HAIR BY CARRING", name: "Wash Day Bundle (Proposed)", size: "3-piece set", category: "bundles", price: 85.98, photo: null,
@@ -178,7 +178,7 @@ function renderProducts() {
 /* ---------- Shelf sellers (niche picks) ----------
    A curated shortlist drawn from the same representative
    catalogue above — the fast-moving essentials, each with a
-   plain-language note on why it sells. Bundle photos stay pending until Carrin confirms them. */
+   plain-language note on why it sells. Bundle photos stay pending until Carring confirms them. */
 const SHELF_PICKS = [
   { id: "p01", tag: "Braid gel", why: "The tub every braider keeps in reach — clean parts, firm grip, no flakes. It moves because installs simply don’t happen without it." },
   { id: "p02", tag: "Edge control", why: "The finishing touch clients ask for by name. A small tub with constant rebuys — laid edges are a daily habit, not a one-time buy." },
@@ -304,7 +304,7 @@ function updateTotals() {
   const sub = cartSubtotal();
   const mode = fulfilment();
   let ship = 0, label = "Local pickup (Brampton)", shipText = money(0),
-      note = "Estimated tax shown. Carrin confirms availability, shipping and the final total before payment.";
+      note = "Estimated tax shown. Carring confirms availability, shipping and the final total before payment.";
   if (mode === "domestic") {
     ship = STANDARD_SHIPPING;
     label = "Standard shipping (Canada)";
@@ -326,12 +326,12 @@ function updateTotals() {
 
 /* ---------- Booking calendar ----------
    Pick a service, day and time; the request is sent privately
-   by email or WhatsApp and Carrin confirms the appointment. */
+   by email or WhatsApp and Carring confirms the appointment. */
 const BOOK_SERVICES = [
   { id: "braiding", name: "Braiding", desc: "Knotless, box braids, cornrows & more", mins: 240, price: 300 },
   { id: "styling", name: "Styling", desc: "Silk press, sleek ponytails, updos & occasion looks", mins: 90, price: 150 },
   { id: "lace", name: "Lace & Wig Care", desc: "Installs, melts & maintenance", mins: 120, price: 190 },
-  { id: "consult", name: "Consultation", desc: "Talk styles, hair health & products with Carrin", mins: 30, price: 0 }
+  { id: "consult", name: "Consultation", desc: "Talk styles, hair health & products with Carring", mins: 30, price: 0 }
 ];
 const BOOK_SLOTS = ["9:00 AM", "10:30 AM", "12:00 PM", "1:30 PM", "3:00 PM", "4:30 PM"];
 const book = { service: null, date: null, slot: null, monthOffset: 0 };
@@ -396,7 +396,7 @@ function renderBookSummary() {
   $("#sumTotal").textContent = s && s.price === 0 ? "$0.00 (free)" : money(total);
   $("#sumDeposit").textContent = money(Math.round(total * 0.25 * 100) / 100);
   $("#bookHint").textContent = s && book.date && book.slot
-    ? "That’s everything — email the request privately below (or DM Carrin on Instagram) and she’ll confirm if that day and time really work."
+    ? "That’s everything — email the request privately below (or DM Carring on Instagram) and she’ll confirm if that day and time really work."
     : "Choose a service, a day and a time — your estimate appears here as you go.";
 }
 
@@ -469,7 +469,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const ship = mode === "domestic" ? STANDARD_SHIPPING : mode === "pickup" ? 0 : null;
     const tax = (sub + (ship || 0)) * TAX_RATE;
     const total = sub + (ship || 0) + tax;
-    const body = ["Hi Carrin! I'd like to order from HAIR BY CARRING:", "", ...lines, "",
+    const body = ["Hi Carring! I'd like to order from HAIR BY CARRING:", "", ...lines, "",
       "How I'll get it: " + modeText,
       "Subtotal: " + money(sub),
       "Shipping: " + (ship === null ? "to be confirmed" : money(ship)),
@@ -487,7 +487,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const p = PRODUCTS.find(x => x.id === id);
       return p ? qty + " × " + p.brand + " " + p.name + " — " + money(p.price * qty) : "";
     }).filter(Boolean);
-    const body = ["Hi Carrin! I'd like to order from HAIR BY CARRING:", "", ...lines, "",
+    const body = ["Hi Carring! I'd like to order from HAIR BY CARRING:", "", ...lines, "",
       "Subtotal (CAD): " + money(cartSubtotal()),
       "Pickup or shipping to be confirmed. Thank you!"].join("\n");
     window.open("https://wa.me/16478921071?text=" + encodeURIComponent(body), "_blank", "noopener");
@@ -508,7 +508,7 @@ document.addEventListener("DOMContentLoaded", () => {
   on("#emailBookBtn", "click", () => {
     const s = BOOK_SERVICES.find(x => x.id === book.service);
     if (!s || !book.date || !book.slot) { showToast("Pick a service, a day and a time first — then email the request"); return; }
-    const body = ["Hi Carrin! I'd like to book a private appointment at HAIR BY CARRING:", "",
+    const body = ["Hi Carring! I'd like to book a private appointment at HAIR BY CARRING:", "",
       "Service: " + s.name, "Day: " + dateText(book.date), "Time: " + book.slot,
       "Time in the chair: " + durText(s.mins),
       "Estimated total: " + (s.price === 0 ? "$0.00 (free)" : money(s.price)),
@@ -521,7 +521,7 @@ document.addEventListener("DOMContentLoaded", () => {
   on("#waBookBtn", "click", () => {
     const s = BOOK_SERVICES.find(x => x.id === book.service);
     if (!s || !book.date || !book.slot) { showToast("Pick a service, a day and a time first — then send by WhatsApp"); return; }
-    const body = ["Hi Carrin! I'd like to book a private appointment at HAIR BY CARRING:", "",
+    const body = ["Hi Carring! I'd like to book a private appointment at HAIR BY CARRING:", "",
       "Service: " + s.name, "Day: " + dateText(book.date), "Time: " + book.slot, "",
       "Please reply to confirm. Thank you!"].join("\n");
     window.open("https://wa.me/16478921071?text=" + encodeURIComponent(body), "_blank", "noopener");
@@ -538,7 +538,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!v("bfTime")) missing.push("a preferred time");
     if (missing.length) { showToast("Please add " + missing.join(", ") + " first"); return null; }
     const d = new Date(v("bfDate") + "T12:00:00");
-    const lines = ["Hi Carrin! I'd like to book a private appointment at HAIR BY CARRING:", "",
+    const lines = ["Hi Carring! I'd like to book a private appointment at HAIR BY CARRING:", "",
       "Name: " + v("bfName"), "Phone: " + v("bfPhone"), "Service: " + v("bfService"),
       "Preferred day: " + dateText(d), "Preferred time: " + v("bfTime")];
     if (v("bfNotes")) lines.push("", "Notes: " + v("bfNotes"));

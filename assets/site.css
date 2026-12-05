@@ -62,7 +62,7 @@ header.site {
 .header-in { display: flex; align-items: center; gap: 12px; padding: 10px 16px; max-width: 1120px; margin: 0 auto; }
 .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; min-height: 2.75rem; }
 .brand-mark { flex: 0 0 auto; }
-/* Carrin's own logo (from her Instagram profile) sits in a white
+/* Carring's own logo (from her Instagram profile) sits in a white
    medallion with a gold ring so the black artwork reads on the
    dark header, hero and footer. */
 .logo-badge { background: #fff; border: 2px solid var(--gold); border-radius: 50%; object-fit: contain; padding: 3px; }
