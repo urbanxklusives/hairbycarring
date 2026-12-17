@@ -1,6 +1,13 @@
 <!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Full Catalogue — HAIR BY CARRING</title><meta name="description" content="Shop the full HAIR BY CARRING catalogue — 5,046 hair, beauty and salon products. Open 7 days a week, unless otherwise stated. Free local pickup, $9.99 Canada-wide shipping.">
-<style>body{margin:0;background:#100d07;color:#fff;font-family:Jost,Arial,sans-serif;font-size:20px}header,main{max-width:1200px;margin:auto;padding:18px}h1{font-family:Georgia,serif;color:#d4af37;font-size:42px;margin:8px 0}.open{background:#d4af37;color:#100d07;font-weight:800;font-size:24px;text-align:center;padding:14px;border-radius:12px}.note{font-size:20px;line-height:1.5}a{color:#d4af37}.controls{position:sticky;top:0;background:#100d07;padding:12px 0;z-index:5}input,select{font-size:20px;padding:14px;border-radius:10px;width:100%;box-sizing:border-box;margin:6px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.card{background:#fff;color:#111;border-radius:14px;padding:12px}.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;pointer-events:none;user-select:none}.card h3{font-size:20px;margin:10px 0 4px}.brand,.cat,.vars{font-size:16px;color:#555}.price{font-size:26px;font-weight:800;color:#8a6d00}.btn{display:block;text-align:center;background:#128c4a;color:#fff!important;padding:14px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:8px}.btn2{background:#100d07;color:#d4af37!important}button{font-size:22px;padding:16px 28px;border-radius:12px;background:#d4af37;border:0;font-weight:800;cursor:pointer}#count{font-size:20px}</style></head>
+<style>body{margin:0;background:#100d07;color:#fff;font-family:Jost,Arial,sans-serif;font-size:20px}header,main{max-width:1200px;margin:auto;padding:18px}h1{font-family:Georgia,serif;color:#d4af37;font-size:42px;margin:8px 0}.open{background:#d4af37;color:#100d07;font-weight:800;font-size:24px;text-align:center;padding:14px;border-radius:12px}.note{font-size:20px;line-height:1.5}a{color:#d4af37}.controls{position:sticky;top:0;background:#100d07;padding:12px 0;z-index:5}input,select{font-size:20px;padding:14px;border-radius:10px;width:100%;box-sizing:border-box;margin:6px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.card{background:#fff;color:#111;border-radius:14px;padding:12px}.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;pointer-events:none;user-select:none}.card h3{font-size:20px;margin:10px 0 4px}.brand,.cat,.vars{font-size:16px;color:#555}.price{font-size:26px;font-weight:800;color:#8a6d00}.btn{display:block;text-align:center;background:#128c4a;color:#fff!important;padding:14px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:8px}.btn2{background:#100d07;color:#d4af37!important}button{font-size:22px;padding:16px 28px;border-radius:12px;background:#d4af37;border:0;font-weight:800;cursor:pointer}#count{font-size:20px}
+.zoomhint{font-size:13px;color:#d4af37;margin-top:6px}.card img{cursor:zoom-in;pointer-events:auto!important}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:99;display:none;overflow:auto;padding:18px;box-sizing:border-box}
+#lb.open{display:block}#lb img{display:block;margin:40px auto 12px;max-width:min(94vw,900px);max-height:72vh;width:auto;height:auto;object-fit:contain;cursor:zoom-in;transition:transform .25s;background:#fff;border-radius:12px}
+#lb img.big{transform:scale(1.9);cursor:zoom-out}#lb .cap{color:#fff;text-align:center;font-size:20px;max-width:760px;margin:auto}
+#lb .x{position:fixed;top:14px;right:16px;font-size:30px;background:#d4af37;color:#111;border:0;border-radius:50%;width:52px;height:52px;cursor:pointer;z-index:2}
+#lb .ord{display:block;max-width:420px;margin:14px auto;text-align:center;background:#d4af37;color:#111;font-weight:800;padding:15px;border-radius:10px;text-decoration:none;font-size:19px}
+</style></head>
 <body><header><p><a href="index.html">← HAIR BY CARRING Home</a> · <a href="gallery.html">From Carring's Chair</a> · <a href="shop.html">Shop</a> · <a href="contact.html">Contact</a></p>
 <h1>Full Catalogue</h1><p class="open">Open 7 days a week, unless otherwise stated.</p>
 <p class="note">5,046 products. Prices in Canadian dollars. <strong>Free local pickup</strong> · <strong>$9.99 flat shipping Canada-wide</strong>. Order on WhatsApp <a href="https://wa.me/16478921071">(647) 892-1071</a> or email <a href="mailto:carringcarring@hotmail.com">carringcarring@hotmail.com</a> — Carring confirms availability and your total before payment.</p>
@@ -8,10 +15,45 @@
 <main><div class="grid" id="grid"></div><p style="text-align:center"><button id="more">Show more products</button></p>
 <p class="note">Open 7 days a week, unless otherwise stated. WhatsApp (647) 892-1071 · carringcarring@hotmail.com · Free local pickup · $9.99 Canada-wide shipping.</p></main>
 <script src="assets/catalogue-data.js"></script><script>
-const grid=document.getElementById('grid'),q=document.getElementById('q'),cat=document.getElementById('cat'),count=document.getElementById('count');let shown=60,filtered=HBC_ITEMS;
+const grid=document.getElementById('grid'),q=document.getElementById('q'),cat=document.getElementById('cat'),count=document.getElementById('count');let shown=60;function dedupe(a){let s=new Set();return a.filter(x=>{let k=(x[0]+'|'+x[1]).toLowerCase();if(s.has(k))return false;s.add(k);return true})}let filtered=dedupe(HBC_ITEMS);
 const PLAIN={'Beauty Tools & Salon Supplies':'Salon Tools & Supplies','Braids & Hair Extentions':'Braids & Extensions','Caps, Durags & Headwears':'Durags, Bonnets & Headwear','Combs, Brushes & Piks':'Brushes & Combs','Electrical Tools & Attachment':'Dryers, Irons & Clippers','Eyelash/Makeup/Nail Polish':'Lashes, Makeup & Nails','Hair & Skin Care':'Hair Care & Skin','Hair Accessories':'Hair Accessories','Health & Household':'Health & Home','Jewelry, Seasonal & Apparel':'Jewellery & Apparel','Nail/Foot/Makeup Tools':'Nail & Foot Tools','PPE Personal Protective Equipment':'Safety & Protection','Store Supplies':'Store Supplies','Weaves':'Weaves','Wigs & Ponytails':'Wigs & Ponytails'};const dn=c=>PLAIN[c]||c;HBC_CATS.forEach((c,i)=>{let n=HBC_ITEMS.filter(x=>x[2]===i).length;cat.innerHTML+=`<option value="${i}">${c} (${n})</option>`});
 function esc(s){return s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
-function render(){count.textContent=filtered.length.toLocaleString()+' products';grid.innerHTML=filtered.slice(0,shown).map(x=>{let price=x[3]===x[4]?('$'+x[3].toFixed(2)):('$'+x[3].toFixed(2)+' – $'+x[4].toFixed(2));let sku=HBC_SKU[HBC_ITEMS.indexOf(x)];let msg=encodeURIComponent('Hello Carring! I would like to order: '+x[0]+' ('+price+' CAD) [SKU '+sku+'] from HAIR BY CARRING.');return `<article class="card"><img loading="lazy" draggable="false" src="assets/catalogue/${x[6]||'placeholder.svg'}" alt="${esc(x[0])}"><p class="cat">${esc(dn(HBC_CATS[x[2]]))}</p><h3>${esc(x[0])}</h3><p class="brand">${esc(x[1])}</p>${x[5]?`<p class="vars">${esc(x[5])}</p>`:''}<p class="price">${price} CAD</p><a class="btn" href="https://wa.me/16478921071?text=${msg}">Order on WhatsApp</a><a class="btn btn2" href="mailto:carringcarring@hotmail.com?subject=${encodeURIComponent('Order: '+x[0]+' [SKU '+sku+']')}">Order by email</a></article>`}).join('');document.getElementById('more').style.display=shown<filtered.length?'':'none'}
-function apply(){let s=q.value.toLowerCase(),c=+cat.value;filtered=HBC_ITEMS.filter(x=>(c<0||x[2]===c)&&(!s||(x[0]+' '+x[1]+' '+HBC_CATS[x[2]]).toLowerCase().includes(s)));shown=60;render()}
+function render(){count.textContent=filtered.length.toLocaleString()+' products';grid.innerHTML=filtered.slice(0,shown).map(x=>{let price=x[3]===x[4]?('$'+x[3].toFixed(2)):('$'+x[3].toFixed(2)+' – $'+x[4].toFixed(2));let sku=HBC_SKU[HBC_ITEMS.indexOf(x)];let msg=encodeURIComponent('Hello Carring! I would like to order: '+x[0]+' ('+price+' CAD) [SKU '+sku+'] from HAIR BY CARRING.');return `<article class="card"><img loading="lazy" draggable="false" src="assets/catalogue/${x[6]||'placeholder.svg'}" alt="${esc(x[0])}"><div class="zoomhint">🔍 Tap photo to zoom</div><p class="cat">${esc(dn(HBC_CATS[x[2]]))}</p><h3>${esc(x[0])}</h3><p class="brand">${esc(x[1])}</p>${x[5]?`<p class="vars">${esc(x[5])}</p>`:''}<p class="price">${price} CAD</p><a class="btn" href="https://wa.me/16478921071?text=${msg}">Order on WhatsApp</a><a class="btn btn2" href="mailto:carringcarring@hotmail.com?subject=${encodeURIComponent('Order: '+x[0]+' [SKU '+sku+']')}">Order by email</a></article>`}).join('');document.getElementById('more').style.display=shown<filtered.length?'':'none'}
+function apply(){let s=q.value.toLowerCase(),c=+cat.value;filtered=dedupe(HBC_ITEMS).filter(x=>(c<0||x[2]===c)&&(!s||(x[0]+' '+x[1]+' '+HBC_CATS[x[2]]).toLowerCase().includes(s)));shown=60;render()}
 const chips=document.getElementById('chips');chips.innerHTML='<button data-c="-1" style="white-space:nowrap;font-size:19px;padding:12px 18px">All</button>'+HBC_CATS.map((c,i)=>`<button data-c="${i}" style="white-space:nowrap;font-size:19px;padding:12px 18px">${dn(c)}</button>`).join('');chips.onclick=e=>{if(e.target.dataset.c!==undefined){cat.value=e.target.dataset.c;apply();window.scrollTo({top:0,behavior:'smooth'})}};q.oninput=apply;cat.onchange=apply;document.getElementById('more').onclick=()=>{shown+=60;render()};render();
-</script></body></html>
+</script><script>window.__noCardDedupe=1</script>
+<script>
+(function(){
+ var lb=document.createElement('div');lb.id='lb';lb.innerHTML='<button class="x" aria-label="Close">×</button><img alt=""><div class="cap"></div><a class="ord" href="#">Order this</a>';
+ document.body.appendChild(lb);
+ var im=lb.querySelector('img'),cap=lb.querySelector('.cap'),ord=lb.querySelector('.ord');
+ function close(){lb.classList.remove('open');im.classList.remove('big');document.body.style.overflow=''}
+ lb.querySelector('.x').onclick=close;
+ lb.addEventListener('click',function(e){if(e.target===lb)close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+ im.onclick=function(){im.classList.toggle('big')};
+ document.addEventListener('click',function(e){
+   var t=e.target;if(t.tagName!=='IMG'||!t.closest('.card'))return;
+   var card=t.closest('.card'),title=(card.querySelector('h3')||{}).textContent||t.alt||'Product';
+   var price=(card.querySelector('.price')||{}).textContent||'';
+   var deal=(card.querySelector('.deal')||{}).textContent||'';
+   var a=card.querySelector('a.order,a.btn');
+   im.src=t.currentSrc||t.src;im.alt=title;cap.textContent=title+(price?' — '+price:'')+(deal?' · '+deal:'')+' · Tap photo again to zoom in/out';
+   if(a){ord.href=a.href;ord.textContent=a.textContent.trim()||'Order this';ord.style.display='block'}else ord.style.display='none';
+   lb.classList.add('open');document.body.style.overflow='hidden';lb.scrollTop=0;
+ });
+ document.querySelectorAll('.card img').forEach(function(i){if(i.nextElementSibling&&i.nextElementSibling.className==='zoomhint')return;var d=document.createElement('div');d.className='zoomhint';d.textContent='🔍 Tap photo to zoom';i.after(d)});
+ // dedupe identical-looking listings: same normalized title keeps first card, hides repeats
+ var seen={},hidden=0;if(window.__noCardDedupe){window.__dupesHidden=0;return}
+ document.querySelectorAll('.card').forEach(function(c){
+   var h=c.querySelector('h3');if(!h)return;
+   var k=h.textContent.trim().toLowerCase().replace(/\s+/g,' ');
+   if(seen[k]){c.style.display='none';c.dataset.dupe='1';hidden++;
+     var v=document.createElement('div');v.className='var';v.textContent='More options available — mention it when you order.';
+     if(!seen[k].querySelector('.moreopts')){v.className+=' moreopts';seen[k].appendChild(v)}
+   } else seen[k]=c;
+ });
+ window.__dupesHidden=hidden;
+})();
+</script>
+</body></html>
