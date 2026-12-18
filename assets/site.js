@@ -156,7 +156,7 @@ function cardHTML(p) {
       <span class="card-name">${p.name}</span>
       <span class="card-size">${p.size}</span>
       <span class="card-price">${money(p.price)}<span class="sample-tag">CAD</span></span>
-      <button class="add-btn" type="button" data-add="${p.id}">Add to cart</button>
+      <button class="add-btn" type="button" data-add="${p.id}">Add to cart</button><button class="add-btn" type="button" data-buy="${p.id}" style="background:#d4af37;color:#100d07">Buy Now</button>
     </div>
   </article>`;
 }
@@ -206,7 +206,7 @@ function shelfCardHTML(pick) {
       <span class="card-size">${p.size}</span>
       <p class="why-note"><strong>Why it moves</strong>${pick.why}</p>
       <span class="card-price">${money(p.price)}<span class="sample-tag">CAD</span></span>
-      <button class="add-btn" type="button" data-add="${p.id}">Add to cart</button>
+      <button class="add-btn" type="button" data-add="${p.id}">Add to cart</button><button class="add-btn" type="button" data-buy="${p.id}" style="background:#d4af37;color:#100d07">Buy Now</button>
     </div>
   </article>`;
 }
@@ -437,6 +437,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const gridClick = e => {
     const add = e.target.closest("[data-add]");
     if (add) { addToCart(add.dataset.add, add); return; }
+    const buy = e.target.closest("[data-buy]"); if (buy) { addToCart(buy.dataset.buy, buy); goCheckout(); return; }
     const view = e.target.closest("[data-view]");
     if (view) openProduct(view.dataset.view);
   };
@@ -562,3 +563,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("dialog").forEach(d =>
     d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 });
+
+function goCheckout(){let c=[];try{c=JSON.parse(localStorage.getItem("hbc-cat-cart")||"[]")}catch(e){}cart.forEach((q,id)=>{const p=PRODUCTS.find(x=>x.id===id);if(!p)return;let f=c.find(y=>y.sku===id);if(f)f.qty+=q;else c.push({sku:id,name:p.name,price:p.price,qty:q})});localStorage.setItem("hbc-cat-cart",JSON.stringify(c));location.href="checkout.html"}
+document.addEventListener("DOMContentLoaded",()=>{const wa=document.querySelector("#waOrderBtn");if(wa&&!document.querySelector("#checkoutBtn")){const b=document.createElement("button");b.id="checkoutBtn";b.type="button";b.className="btn btn-gold btn-block";b.textContent="Check Out on This Site";b.style.marginTop="10px";b.onclick=goCheckout;wa.parentNode.insertBefore(b,wa)}});
