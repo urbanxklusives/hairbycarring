@@ -334,6 +334,10 @@ const BOOK_SERVICES = [
   { id: "consult", name: "Consultation", desc: "Talk styles, hair health & products with Carring", mins: 30, price: 0 }
 ];
 const BOOK_SLOTS = ["9:00 AM", "10:30 AM", "12:00 PM", "1:30 PM", "3:00 PM", "4:30 PM", "6:00 PM", "7:30 PM"];
+// Hours: Mon–Sat 9 AM–9 PM, Sunday 9 AM–5 PM (open 7 days, unless otherwise stated).
+// Sunday last start is 4:30 PM, before the 5 PM close.
+const SUNDAY_BOOK_SLOTS = ["9:00 AM", "10:30 AM", "12:00 PM", "1:30 PM", "3:00 PM", "4:30 PM"];
+function slotsForDate(d) { return d && d.getDay() === 0 ? SUNDAY_BOOK_SLOTS : BOOK_SLOTS; }
 const book = { service: null, date: null, slot: null, monthOffset: 0 };
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -358,8 +362,21 @@ function renderBookServices() {
 }
 
 function renderSlots() {
-  if ($("#slotRow")) $("#slotRow").innerHTML = BOOK_SLOTS.map((t) =>
+  const slots = slotsForDate(book.date);
+  if (book.slot && !slots.includes(book.slot)) book.slot = null;
+  if ($("#slotRow")) $("#slotRow").innerHTML = slots.map((t) =>
     `<button class="slot" type="button" data-slot="${t}" aria-pressed="${book.slot === t}">${t}</button>`).join("");
+}
+function syncBookingFormTimes() {
+  const dateEl = document.getElementById("bfDate");
+  const timeEl = document.getElementById("bfTime");
+  if (!dateEl || !timeEl) return;
+  const d = dateEl.value ? new Date(dateEl.value + "T12:00:00") : null;
+  const allowed = slotsForDate(d);
+  [...timeEl.options].forEach((o) => {
+    if (o.value && !o.value.startsWith("Flexible")) o.disabled = !!d && !allowed.includes(o.value);
+  });
+  if (d && timeEl.value && !timeEl.value.startsWith("Flexible") && !allowed.includes(timeEl.value)) timeEl.value = "";
 }
 
 function renderCalendar() {
@@ -376,7 +393,7 @@ function renderCalendar() {
   for (let i = 0; i < firstDow; i++) html += `<span aria-hidden="true"></span>`;
   for (let d = 1; d <= daysInMonth; d++) {
     const date = new Date(view.getFullYear(), view.getMonth(), d);
-    const closed = false; // Open 7 days a week
+    const closed = false; // Open 7 days: Mon–Sat 9–9, Sunday 9–5
     const past = date < today;
     const dis = closed || past;
     const label = dateText(date) + (closed ? " — closed" : past ? " — past" : "");
@@ -495,13 +512,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* Booking page */
-  renderBookServices(); renderCalendar(); renderSlots(); renderBookSummary();
+  renderBookServices(); renderCalendar(); renderSlots(); renderBookSummary(); syncBookingFormTimes();
+  on("#bfDate", "change", syncBookingFormTimes);
   const svcParam = params.get("service");
   if (svcParam && BOOK_SERVICES.some(s => s.id === svcParam)) selectBookService(svcParam);
   on("#bookServices", "click", e => { const b = e.target.closest("[data-bsvc]"); if (b) selectBookService(b.dataset.bsvc); });
   on("#calGrid", "click", e => {
     const d = e.target.closest("[data-day]");
-    if (d && !d.disabled) { const p = d.dataset.day.split("-").map(Number); book.date = new Date(p[0], p[1], p[2]); renderCalendar(); renderBookSummary(); }
+    if (d && !d.disabled) { const p = d.dataset.day.split("-").map(Number); book.date = new Date(p[0], p[1], p[2]); renderCalendar(); renderSlots(); renderBookSummary(); }
   });
   on("#calPrev", "click", () => { if (book.monthOffset > 0) { book.monthOffset--; renderCalendar(); } });
   on("#calNext", "click", () => { if (book.monthOffset < 2) { book.monthOffset++; renderCalendar(); } });
@@ -539,6 +557,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!v("bfTime")) missing.push("a preferred time");
     if (missing.length) { showToast("Please add " + missing.join(", ") + " first"); return null; }
     const d = new Date(v("bfDate") + "T12:00:00");
+    if (d.getDay() === 0 && !v("bfTime").startsWith("Flexible") && !SUNDAY_BOOK_SLOTS.includes(v("bfTime"))) {
+      showToast("Sunday hours are 9 AM – 5 PM — please pick a start time before 5 PM"); return null;
+    }
     const lines = ["Hi Carring! I'd like to book a private appointment at HAIR BY CARRING:", "",
       "Name: " + v("bfName"), "Phone: " + v("bfPhone"), "Service: " + v("bfService"),
       "Preferred day: " + dateText(d), "Preferred time: " + v("bfTime")];
