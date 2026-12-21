@@ -376,7 +376,7 @@ function renderCalendar() {
   for (let i = 0; i < firstDow; i++) html += `<span aria-hidden="true"></span>`;
   for (let d = 1; d <= daysInMonth; d++) {
     const date = new Date(view.getFullYear(), view.getMonth(), d);
-    const closed = date.getDay() === 0 || date.getDay() === 1; // Closed Sundays and Mondays
+    const closed = false; // Open 7 days a week
     const past = date < today;
     const dis = closed || past;
     const label = dateText(date) + (closed ? " — closed" : past ? " — past" : "");
