@@ -333,7 +333,7 @@ const BOOK_SERVICES = [
   { id: "lace", name: "Lace & Wig Care", desc: "Installs, melts & maintenance", mins: 120, price: 190 },
   { id: "consult", name: "Consultation", desc: "Talk styles, hair health & products with Carring", mins: 30, price: 0 }
 ];
-const BOOK_SLOTS = ["9:00 AM", "10:30 AM", "12:00 PM", "1:30 PM", "3:00 PM", "4:30 PM"];
+const BOOK_SLOTS = ["9:00 AM", "10:30 AM", "12:00 PM", "1:30 PM", "3:00 PM", "4:30 PM", "6:00 PM", "7:30 PM"];
 const book = { service: null, date: null, slot: null, monthOffset: 0 };
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
