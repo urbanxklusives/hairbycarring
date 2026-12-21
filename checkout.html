@@ -1,11 +1,17 @@
 <!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Check Out — HAIR BY CARRING</title><meta name="description" content="Check out right on HAIR BY CARRING. Free Brampton pickup, $9.99 Canada-wide shipping.">
-<style>body{margin:0;background:#100d07;color:#fff;font-family:Jost,Arial,sans-serif;font-size:21px;line-height:1.55}header,main{max-width:900px;margin:auto;padding:20px}h1{font-family:Georgia,serif;color:#d4af37;font-size:44px}a{color:#d4af37}.card{background:#fff;color:#111;border-radius:16px;padding:22px;margin:18px 0}label{display:block;font-weight:800;margin:16px 0 6px}input,select,textarea{width:100%;box-sizing:border-box;font-size:21px;padding:15px;border:2px solid #999;border-radius:10px}.line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ddd;padding:12px 0}.qty button{font-size:22px;width:44px;height:44px;border-radius:10px;border:0;background:#100d07;color:#d4af37;font-weight:900;cursor:pointer}.btn{display:block;width:100%;text-align:center;background:#d4af37;color:#100d07!important;padding:18px;border-radius:12px;font-weight:900;font-size:24px;text-decoration:none;border:0;cursor:pointer;margin-top:14px;box-sizing:border-box}.btn2{background:#128c4a;color:#fff!important}.btn3{background:#fff;color:#111!important;border:3px solid #111}.total{font-size:30px;font-weight:900}.note{font-size:19px;color:#333}</style></head>
+<style>body{margin:0;background:#100d07;color:#fff;font-family:Jost,Arial,sans-serif;font-size:21px;line-height:1.55}header,main{max-width:900px;margin:auto;padding:20px}h1{font-family:Georgia,serif;color:#d4af37;font-size:44px}a{color:#d4af37}.card{background:#fff;color:#111;border-radius:16px;padding:22px;margin:18px 0}label{display:block;font-weight:800;margin:16px 0 6px}input,select,textarea{width:100%;box-sizing:border-box;font-size:21px;padding:15px;border:2px solid #999;border-radius:10px}.line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ddd;padding:12px 0}.qty button{font-size:22px;width:44px;height:44px;border-radius:10px;border:0;background:#100d07;color:#d4af37;font-weight:900;cursor:pointer}.btn{display:block;width:100%;text-align:center;background:#d4af37;color:#100d07!important;padding:18px;border-radius:12px;font-weight:900;font-size:24px;text-decoration:none;border:0;cursor:pointer;margin-top:14px;box-sizing:border-box}.btn2{background:#128c4a;color:#fff!important}.btn3{background:#fff;color:#111!important;border:3px solid #111}.total{font-size:30px;font-weight:900}.note{font-size:19px;color:#333}</style><link rel="canonical" href="https://hairbycarring.ca/checkout.html">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="HAIR BY CARRING">
+<meta property="og:title" content="Check Out — HAIR BY CARRING">
+<meta property="og:url" content="https://hairbycarring.ca/checkout.html">
+<meta property="og:image" content="https://hairbycarring.ca/assets/logo-ig.jpg">
+</head>
 <body><header><p><a href="index.html">← HAIR BY CARRING Home</a> · <a href="catalogue.html">Catalogue</a> · <a href="shop.html">Shop</a> · <a href="gallery.html">From Carring's Chair</a> · <a href="contact.html">Contact</a></p>
 <h1>Check Out</h1><p>Buy right here. Free Brampton pickup · $9.99 flat shipping Canada-wide. Open 7 days a week, unless otherwise stated.</p></header>
 <main>
 <div class="card"><h2>Your Order</h2><div id="lines"></div><p id="empty">Your cart is empty. <a href="catalogue.html">Browse 5,046 products</a></p>
-<div id="totals"></div></div>
+<div id="totals"></div><p class="note">Taxes, if applicable, and any return or exchange are confirmed by Carring before payment. No card is charged on this page.</p></div>
 <form class="card" id="form"><h2>Your Details</h2>
 <label>Full name<input id="name" required autocomplete="name"></label>
 <label>Phone<input id="phone" required autocomplete="tel" placeholder="(647) 555-0123"></label>
@@ -30,7 +36,7 @@ let sub=cart.reduce((a,x)=>a+x.price*x.qty,0),ship=document.getElementById('ship
 document.getElementById('totals').innerHTML=cart.length?`<p>Subtotal: ${money(sub)}<br>Shipping: ${ship?money(ship):'Free / confirmed'} </p><p class="total">Total: ${money(sub+ship)}</p>`:''}
 window.chg=function(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);save();render()};
 document.getElementById('ship').onchange=render;render();
-document.getElementById('form').onsubmit=function(e){e.preventDefault();if(!cart.length){alert('Your cart is empty — add a product first.');return}
+document.getElementById('form').onsubmit=function(e){e.preventDefault();if(!cart.length){alert('Your cart is empty — add a product first.');return}if(document.getElementById('ship').value!=='pickup'&&!addr.value.trim()){alert('Please add your shipping address.');addr.focus();return}
 let sub=cart.reduce((a,x)=>a+x.price*x.qty,0),shipv=document.getElementById('ship').value,ship=shipv==='ship'?9.99:0,total=sub+ship;
 let num='HBC-'+Date.now().toString(36).toUpperCase();
 let body=['HAIR BY CARRING ORDER '+num,'','Name: '+name.value,'Phone: '+phone.value,'Email: '+email.value,'Delivery: '+shipv,'Address: '+addr.value,'Notes: '+notes.value,'',...cart.map(x=>x.qty+' x '+x.name+' ['+x.sku+'] — '+money(x.price*x.qty)),'','Subtotal: '+money(sub),'Shipping: '+money(ship),'TOTAL: '+money(total),'','Please confirm availability and payment details. Thank you!'].join('\n');
